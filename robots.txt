@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://billscrib.com/sitemap.xml

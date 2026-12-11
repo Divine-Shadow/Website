@@ -1,126 +1,65 @@
 <!doctype html>
 <html lang="en">
 <head>
-    <meta charset="utf-8">
-    <title>Bills Crib | Our Games</title>
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <link href="css/bootstrap.css" rel="stylesheet" type="text/css" media="all" />
-    <link href="css/themify-icons.css" rel="stylesheet" type="text/css" media="all" />
-    <link href="css/flexslider.css" rel="stylesheet" type="text/css" media="all" />
-    <link href="css/lightbox.min.css" rel="stylesheet" type="text/css" media="all" />
-    <link href="css/ytplayer.css" rel="stylesheet" type="text/css" media="all" />
-    <link href="css/theme-nature.css" rel="stylesheet" type="text/css" media="all" />
-    <link href="css/font-oswald.css" rel="stylesheet" type="text/css" media="all" />
-    <link href="css/custom.css" rel="stylesheet" type="text/css" media="all" />
-    <link rel="stylesheet" href="css/slider/slick/slick.css">
-    <link rel="stylesheet" href="css/slider/slick/slick-theme.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Multiplayer VR Games in Cleveland | Bill’s Crib</title>
+<meta name="description" content="Choose from co-op games, rhythm races, party games and one-on-one VR duels. See six games from our SpringboardVR library in Ohio City.">
+<link rel="canonical" href="https://billscrib.com/our-games">
+<meta name="theme-color" content="#0b0b13">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://billscrib.com/our-games">
+<meta property="og:title" content="Multiplayer VR Games in Cleveland | Bill’s Crib">
+<meta property="og:description" content="Choose from co-op games, rhythm races, party games and one-on-one VR duels. See six games from our SpringboardVR library in Ohio City.">
+<meta property="og:image" content="https://billscrib.com/assets/bills-crib-cleveland.jpg">
+<meta property="og:site_name" content="Bill’s Crib">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/anton.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/arcade.css">
 
-    <!-- First load jquery and bootstrap for dependency management -->
-    <script async src="js/jquery.min.js"></script>
-    <script defer src="js/bootstrap.min.js"></script>
-    <!-- Then libraries -->
-    <script defer src="js/flickr.js"></script>
-    <script defer src="js/flexslider.min.js"></script>
-    <script defer src="js/lightbox.min.js"></script>
-    <script defer src="js/masonry.min.js"></script>
-    <script defer src="js/twitterfetcher.min.js"></script>
-    <script defer src="js/spectragram.min.js"></script>
-    <script defer src="js/ytplayer.min.js"></script>
-    <script defer src="js/countdown.min.js"></script>
-    <script defer src="js/smooth-scroll.min.js"></script>
-    <script defer src="js/parallax.js"></script>
-    <script defer src="css/slider/slick/slick.js"></script>
-    <!-- Custom components -->
-    <script defer src="js/header.js"></script>
-    <script defer src="js/footer-component.js"></script>
-    <script defer src="js/game-card.js"></script>
-    <!-- Load WebFont Loader -->
-    <script src="https://ajax.googleapis.com/ajax/libs/webfont/1.6.26/webfont.js"></script>
-    <!-- Load fonts async using WebFont Loader -->
-    <script>
-        WebFont.load({
-            google: {
-                families: ['Lato:300,400', 'Raleway:100,400,300,500,600,700', 'Open+Sans:400,500,600', 'Oswald:300,400,600,700']
-            }
-        });
-    </script>
-    <style>
-        .game-grid {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: space-between;
-        }
-        game-card {
-            width: 30%;
-            margin-bottom: 2em;
-        }
-        @media (max-width: 600px) {
-            game-card {
-                width: 100%;
-            }
-        }
-        .expandable {
-            display: none;
-            margin-top: 2em;
-            padding: 1em;
-            border-top: 1px solid #ccc;
-        }
-        .expanded {
-            display: block;
-        }
-    </style>
+<script defer src="/assets/arcade.js"></script>
 </head>
-<body class="scroll-assist">
-<!-- nav widget here-->
-<header-nav></header-nav>
-
-<div class="main-container">
-    <section class="dark" style="">
-        <div class="container">
-            <h1>Our Most Popular Titles</h1>
-            <p>Full list available at the bottom</p>
-            <div class="game-grid">
-                <game-card title="Pavlov" imageSrc="img/pavlov.jpeg"></game-card>
-                <game-card title="RevolVR 3" imageSrc="img/revolver.jpeg"></game-card>
-                <game-card title="Propagation VR" imageSrc="img/propagation-coop.jpeg"></game-card>
-                <game-card title="Arizona Sunshine" imageSrc="img/arizona.jpeg"></game-card>
-                <game-card title="Elven Assassin" imageSrc="img/elven.jpeg"></game-card>
-                <game-card title="Creed: Rise To Glory" imageSrc="img/creed.png"></game-card>
-                <!-- Rest of your game cards go here -->
-            </div>
-            <button id="expandButton" onclick="handleExpandButtonClick()">
-                See Full Game Catalog
-            </button>
-        </div>
-    </section>
-    <footer-component></footer-component>
-</div>
-<!-- Confirmation modal -->
-<div id="externalLinkConfirmation" class="modal" tabindex="-1">
-    <div class="modal-dialog">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h5 class="modal-title">Leaving Our Site</h5>
-                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-            </div>
-            <div class="modal-body">
-                <p>
-                    You are about to leave our site and view the full game catalog on our provider's page. Remember, you can always return to our site for booking a session.
-                </p>
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Stay on This Page</button>
-                <a id="externalLink" href="https://licensing-company-games-url.com" target="_blank" class="btn btn-primary">Proceed to Full Game Catalog</a>
-            </div>
-        </div>
-    </div>
-</div>
-<script>
-    function handleExpandButtonClick() {
-        // Show the confirmation modal
-        var myModal = new bootstrap.Modal(document.getElementById('externalLinkConfirmation'));
-        myModal.show();
-    }
-</script>
+<body id="top">
+<a href="#main" class="skip">Skip to content</a>
+<header class="site-head"><div class="wrap head-in"><a href="/" class="brand" aria-label="Bill’s Crib VR arcade home"><img src="/assets/mark.svg" alt="" width="49" height="47"><span>Bill’s Crib<small>Experience VR</small></span></a>
+<nav id="navigation" aria-label="Main"><a href="/our-games" aria-current="page">Games</a>
+<a href="/gift-cards">Gift Cards</a>
+<a href="/about">About</a>
+<a href="/faq">FAQ</a>
+<a href="/contact">Visit Us</a></nav>
+<div class="head-actions"><a class="btn main" data-event="book_session" href="https://customer.springboardvr.com/reserve/9919c5a0-bb51-11eb-bd36-61e11d1a18cf?backToArcade=billscrib.com">Book now <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a><button id="menu" type="button" aria-controls="navigation" aria-expanded="false" aria-label="Menu"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6h20M2 12h20M2 18h20"/></svg></button></div>
+</div></header>
+<main id="main"><div class="wrap page-title"><p class="kicker">From our SpringboardVR library</p><h1>Multiplayer <em>games.</em></h1><p>Team up, face off or take turns choosing the next game. Start with these six picks. Ask us about availability and age ratings if you have a particular title in mind.</p></div><section class="wrap collection" aria-label="Six multiplayer games"><div class="game-grid"><article class="game">
+<img loading="lazy" src="/assets/blaston-600.webp" width="600" height="342" alt="">
+<div class="mode"><span>Head-to-head</span><span>2 players</span></div>
+<h3>Blaston</h3><p>Duck, sidestep and dodge slow-motion volleys. The last player standing wins the duel.</p></article>
+<article class="game">
+<img loading="lazy" src="/assets/elven-616.webp" width="600" height="342" alt="">
+<div class="mode"><span>Co-op</span><span>1–4 players</span></div>
+<h3>Elven Assassin Arcade</h3><p>Take a spot on the castle walls and work together to keep waves of orcs out of town.</p></article>
+<article class="game">
+<img loading="lazy" src="/assets/arizona-700.webp" width="600" height="342" alt="">
+<div class="mode"><span>Co-op · Arcade Edition</span><span>1–4 players</span></div>
+<h3>Arizona Sunshine</h3><p>Explore the Southwest in a two-player campaign or take on Horde mode with up to four. Expect zombie horror.</p></article>
+<article class="game">
+<img loading="lazy" src="/assets/sandwich.svg" width="600" height="342" alt="">
+<div class="mode"><span>Co-op</span><span>1–4 players</span></div>
+<h3>Cook-Out: A Sandwich Tale</h3><p>Pass ingredients down the line and stack sandwiches for hungry fairy-tale guests. The orders come fast.</p></article>
+<article class="game">
+<img loading="lazy" src="/assets/drums.svg" width="600" height="342" alt="">
+<div class="mode"><span>Rhythm race</span><span>1–4 players</span></div>
+<h3>Ragnarock</h3><p>Drum to rock and metal as you race Viking ships. Keep the beat to pull ahead of your friends.</p></article>
+<article class="game">
+<img loading="lazy" src="/assets/wheel.svg" width="600" height="342" alt="">
+<div class="mode"><span>Party games</span><span>2–4 players</span></div>
+<h3>Loco Dojo</h3><p>Spin the wheel for a tournament of 16 quick, silly challenges. A good pick for a group that likes to switch things up.</p></article></div></section><section class="cta"><div class="wrap"><h2>Ready to play?</h2><div class="actions"><a class="btn main" data-event="book_session" href="https://customer.springboardvr.com/reserve/9919c5a0-bb51-11eb-bd36-61e11d1a18cf?backToArcade=billscrib.com">Book a session <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a class="btn outline" data-event="view_vouchers" href="/gift-cards"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h18v4H3zM5 13v8h14v-8M12 9v12M12 9C3 9 4 3 7.5 3 11 3 12 9 12 9Zm0 0c9 0 8-6 4.5-6C13 3 12 9 12 9Z"/></svg> Gift cards</a></div></div></section></main>
+<footer><div class="wrap"><div class="foot-main"><div><a href="/" class="brand" aria-label="Bill’s Crib VR arcade home"><img src="/assets/mark.svg" alt="" width="49" height="47"><span>Bill’s Crib<small>Experience VR</small></span></a><p>Inside <a href="https://www.perplexitygames.com/">Perplexity Games</a><br>Ohio City, Cleveland</p></div><div><h2>Explore</h2><a href="/our-games">Games</a>
+<a href="/gift-cards">Gift Cards</a>
+<a href="/about">About</a>
+<a href="/faq">FAQ</a>
+<a href="/contact">Visit Us</a></div><div><h2>Contact</h2><a href="tel:+12162738000,5">216-273-8000 ext. 5</a><a href="mailto:info@billscrib.com">info@billscrib.com</a><a href="https://www.google.com/maps/search/?api=1&amp;query=Perplexity+Games+2515+Jay+Ave+%23B3+Cleveland+OH+44113">2515 Jay Avenue, #B3<br>Cleveland, OH 44113</a></div><div><h2>Book a session</h2><p>Saturdays, 1–9 PM<br>Ask us about other dates.</p><a class="btn main" data-event="book_session" href="https://customer.springboardvr.com/reserve/9919c5a0-bb51-11eb-bd36-61e11d1a18cf?backToArcade=billscrib.com">See times <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div></div>
+<div class="copyright"><span>© Bill’s Crib VR Arcade</span><a href="#top">Back to top ↑</a></div></div></footer>
 </body>
 </html>

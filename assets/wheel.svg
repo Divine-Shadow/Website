@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 600 342" width="600" height="342">
+<defs>
+ <radialGradient id="night" cx=".48" cy=".49" r=".64"><stop stop-color="#137ed9"/><stop offset=".38" stop-color="#6135cb"/><stop offset=".73" stop-color="#32126b"/><stop offset="1" stop-color="#1b0c39"/></radialGradient>
+ <linearGradient id="gold" x2=".36" y2="1"><stop stop-color="#fffda2"/><stop offset=".26" stop-color="#ffcf3a"/><stop offset=".51" stop-color="#ff7c1b"/><stop offset=".68" stop-color="#ffb520"/><stop offset="1" stop-color="#ce321d"/></linearGradient>
+ <linearGradient id="blue" x2=".22" y2="1"><stop stop-color="#2341c1"/><stop offset=".68" stop-color="#1cd8ff"/><stop offset="1" stop-color="#b4ffff"/></linearGradient>
+ <linearGradient id="pink" x2="0" y2="1"><stop stop-color="#ba0949"/><stop offset=".72" stop-color="#fb3871"/><stop offset="1" stop-color="#ffa6b3"/></linearGradient>
+ <linearGradient id="green" x2="0" y2="1"><stop stop-color="#006990"/><stop offset=".85" stop-color="#04de9b"/><stop offset="1" stop-color="#c8fc38"/></linearGradient>
+ <linearGradient id="purple" x2="0" y2="1"><stop stop-color="#551192"/><stop offset=".76" stop-color="#ae4dfe"/><stop offset="1" stop-color="#fa88fc"/></linearGradient>
+ <linearGradient id="sun" x2=".2" y2="1"><stop stop-color="#ff4509"/><stop offset=".63" stop-color="#ff9e15"/><stop offset="1" stop-color="#fff457"/></linearGradient>
+ <g id="segment">
+  <path d="M0 0L-34-127A131 131 0 0 1 34-127Z" stroke="#301150" stroke-width="3"/>
+  <path fill="#fff" opacity=".16" d="M0 0L-34-127Q-21-130-12-130Z"/>
+  <circle cy="-141" r="7" fill="#ffac25" stroke="#6a1e37" stroke-width="2"/>
+  <circle cy="-142" r="5" fill="#fff9b2"/>
+  <circle cy="-141" r="12" fill="#ffef62" opacity=".26"/>
+ </g>
+ <path id="star" d="M0-22L6-8L22-6L10 5L13 20L0 13L-13 20L-10 5L-22-6L-6-8Z" stroke-linejoin="round"/>
+ <path id="gem" d="M0-22L15 0L0 22L-15 0Z"/>
+ <path id="heart" d="M0 18L-15 4C-31-12-10-25 0-12C10-25 31-12 15 4Z"/>
+ <g id="quarter">
+  <use xlink:href="#segment" fill="url(#pink)"/>
+  <use xlink:href="#segment" transform="rotate(30)" fill="url(#blue)"/>
+  <use xlink:href="#segment" transform="rotate(60)" fill="url(#sun)"/>
+  <use xlink:href="#segment" transform="rotate(90)" fill="url(#purple)"/>
+  <use xlink:href="#segment" transform="rotate(120)" fill="url(#green)"/>
+  <use xlink:href="#segment" transform="rotate(150)" fill="url(#sun)"/>
+ </g>
+ <g id="prizes" fill="#fff6c5" stroke="#552268" stroke-width="2.6" stroke-linejoin="round">
+  <use xlink:href="#star" transform="translate(0 -91) scale(.82)"/>
+  <use xlink:href="#gem" transform="rotate(30) translate(0 -91) scale(.82)"/>
+  <use xlink:href="#heart" transform="rotate(60) translate(0 -91) scale(.78)"/>
+ </g>
+ <path id="shine" fill="#fff8ad" d="M0-26L5-5L22 0L5 5L0 26L-5 5L-22 0L-5-5Z"/>
+ <g id="coin">
+  <ellipse rx="22" ry="26" cx="6" fill="#fd821b" stroke="#8d2540" stroke-width="3"/>
+  <ellipse rx="21" ry="26" fill="#ffcb10" stroke="#fffa7f" stroke-width="3"/>
+  <ellipse rx="16" ry="21" fill="url(#gold)" stroke="#dc5412" stroke-width="2"/>
+  <use xlink:href="#star" transform="scale(.57 .67)" fill="#ffffa2"/>
+ </g>
+</defs>
+<path fill="url(#night)" d="M0 0H600V342H0Z"/>
+<path d="M300 178L0 166V108ZM300 178L0 5V0H65ZM300 178L154 0H217ZM300 178L406 0H481ZM300 178L552 0H600V29ZM300 178L600 123V143ZM300 178L600 228V290ZM300 178L563 342H495ZM300 178L89 342H18ZM300 178L0 295V267Z" fill="#c155ff" opacity=".22"/>
+<g stroke="#dc7bff" fill="none" opacity=".43"><circle cx="300" cy="178" r="170"/><circle cx="300" cy="178" r="178"/><circle cx="300" cy="178" r="212" stroke-dasharray="6 20" stroke-width="3"/></g>
+<g stroke-width="8" fill="none"><path stroke="#ff468f" d="M43 169l17 12 17-13M455 26l9 16M145 265l-22 11M556 265l-8-16-15 3"/><path stroke="#49f9d2" d="M136 73l-9-14 10-17M533 130l-14 5 2 14M118 301l9 17M31 220l-11 12"/><path stroke="#ffd638" d="M163 107l-12-6M484 255l13 8M537 43l10 11M73 277l-14 16"/></g>
+<use xlink:href="#coin" transform="translate(80 86) rotate(-27) scale(1.18)"/>
+<use xlink:href="#coin" transform="translate(493 197) rotate(27) scale(1.12)"/>
+<use xlink:href="#coin" transform="translate(103 225) rotate(32) scale(.7)"/>
+<use xlink:href="#shine" transform="translate(486 82)"/>
+<use xlink:href="#shine" transform="translate(58 250) scale(.58)"/>
+<use xlink:href="#shine" transform="translate(473 295) scale(.75)"/>
+<use xlink:href="#shine" transform="translate(122 146) scale(.77)"/>
+<use xlink:href="#shine" transform="translate(554 174) scale(.46)"/>
+<g transform="translate(300 177)">
+ <circle r="152" cy="6" fill="#6d125a" stroke="#130833" stroke-width="7"/>
+ <circle r="153" fill="url(#gold)" stroke="#fff58f" stroke-width="3"/>
+ <circle r="146" fill="#c4492a" stroke="#e65e13" stroke-width="3"/>
+ <circle r="137" fill="#220c50" stroke="#fff27e" stroke-width="3"/>
+ <g transform="rotate(15)">
+  <use xlink:href="#quarter"/><use xlink:href="#quarter" transform="rotate(180)"/>
+  <use xlink:href="#prizes"/><use xlink:href="#prizes" transform="rotate(90)"/><use xlink:href="#prizes" transform="rotate(180)"/><use xlink:href="#prizes" transform="rotate(270)"/>
+ </g>
+ <circle r="132" stroke="#fff5a6" stroke-width="3" fill="none"/>
+ <circle r="141" fill="none" stroke="#ffff93" stroke-width="5" stroke-dasharray="5 68.827" stroke-linecap="round"/>
+ <circle cy="4" r="51" fill="#411456" opacity=".72"/>
+ <circle r="49" fill="url(#gold)" stroke="#591643" stroke-width="4"/>
+ <circle r="41" fill="#451673" stroke="#ffdd67" stroke-width="3"/>
+ <circle r="34" fill="#762bb4"/>
+ <use xlink:href="#star" transform="translate(0 4) scale(1.45)" fill="#bf3450" stroke="#370d55" stroke-width="3"/>
+ <use xlink:href="#star" transform="scale(1.45)" fill="url(#gold)" stroke="#fff89d" stroke-width="2"/>
+ <path fill="#fffba2" d="M0-29L0 0L-28-8L-8-10ZM-1 0L18 27L0 19Z"/>
+</g>
+<path d="M277 28Q300-9 323 28L300 76Z" fill="url(#gold)" stroke="#36103b" stroke-width="5" stroke-linejoin="round"/>
+<path d="M283 28Q300 3 317 28L300 62Z" fill="#ff3657" stroke="#fff9a4" stroke-width="3"/>
+<circle cx="300" cy="30" r="7" fill="#fff49e"/>
+</svg>

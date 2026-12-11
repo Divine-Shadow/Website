@@ -1,0 +1,8 @@
+/index.html    /             301!
+/about.html    /about        301!
+/contact.html  /contact      301!
+/faq.html      /faq          301!
+/our-games.html /our-games   301!
+/gift-cards.html /gift-cards 301!
+/games         /our-games    301
+/site/*        /404.html     404!
