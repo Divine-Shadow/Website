@@ -32,23 +32,13 @@ const offers = [
   },
 ];
 const uuid = /^[\da-f]{8}(?:-[\da-f]{4}){3}-[\da-f]{12}$/i;
-if (active) {
+if (active || checkout.company || checkout.two || checkout.four) {
   if (!uuid.test(checkout.company)) throw Error("The verified Gift Up company ID is required");
   const products = new Set();
   for (const { link } of offers) {
-    const url = new URL(link);
-    const [prod, ...others] = url.searchParams.getAll("productid");
-    if (
-      link !== url.href ||
-      url.origin !== "https://giftup.app" ||
-      url.username ||
-      url.password ||
-      url.hash ||
-      url.pathname.toLowerCase() !== "/place-order/" + checkout.company.toLowerCase() ||
-      !uuid.test(prod) ||
-      others.length ||
-      [...url.searchParams.keys()].some((k) => k !== "productid")
-    )
+    const prod = new URL(link).searchParams.get("productId");
+    const expected = "https://checkout.yourgift.cards/" + checkout.company + "?productId=" + prod;
+    if (!uuid.test(prod) || link !== expected)
       throw Error("A verified, product-specific Gift Up hosted checkout URL is required");
     products.add(prod.toLowerCase());
   }
