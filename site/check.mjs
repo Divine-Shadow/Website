@@ -38,13 +38,17 @@ for (const f of [
     JSON.parse(match[1]);
 }
 const id = (n) => String(n).repeat(8) + "-1111-4321-8111-111111111111";
-const base = "https://giftup.app/place-order/" + id(1) + "?productid=";
+const base = "https://checkout.yourgift.cards/" + id(1) + "?productId=";
 const fixture = { verified: true, company: id(1), two: base + id(2), four: base + id(4) };
 const inquiry = run({ ...fixture, verified: false });
-assert.doesNotMatch(inquiry, /giftup\.app|voucher_checkout/);
+assert.doesNotMatch(inquiry, /yourgift\.cards|giftup\.app|voucher_checkout/);
 assert.equal(inquiry.match(/voucher_inquiry/g)?.length, 2);
 for (const bad of [
   { two: fixture.four },
+  { two: fixture.two.replace("productId", "productid") },
+  { two: fixture.two.replace("checkout.yourgift.cards", "example.org") },
+  { two: fixture.two + "&productId=" + id(9) },
+  { two: fixture.two + "#fragment" },
   { two: "" },
   { four: "https://example.org" },
   { company: id(2) },
