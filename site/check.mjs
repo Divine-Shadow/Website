@@ -1,4 +1,5 @@
 // Exercise the production build in an isolated copy. No gift orders are created.
+import "./check-referrals.mjs";
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
 import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
