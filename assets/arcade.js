@@ -6,7 +6,11 @@ function toggleMenu(open) {
   menu.setAttribute("aria-expanded", String(open));
 }
 if (menu && nav) {
-  menu.addEventListener("click", () => toggleMenu(!nav.classList.contains("open")));
+  menu.addEventListener("click", (event) => {
+    const open = !nav.classList.contains("open");
+    toggleMenu(open);
+    if (open && event.detail === 0) nav.querySelector("a")?.focus();
+  });
   document.addEventListener("keydown", (event) => {
     if (event.key === "Escape" && nav.classList.contains("open")) {
       toggleMenu(false);
@@ -44,6 +48,23 @@ if (controls) {
   });
   controls.hidden = false;
 }
+
+// Use the existing contact notification's three fields. Without scripting, the
+// named fields still post directly and identify the message as a party inquiry.
+const partyForm = document.querySelector("#party-inquiry");
+partyForm?.addEventListener("formdata", ({ formData }) => {
+  const message = [
+    formData.get("inquiry"),
+    "Players: " + formData.get("players"),
+    "Ages: " + formData.get("ages"),
+    "Adults attending: " + formData.get("adults"),
+    "Children watching only: " + formData.get("nonplaying_children"),
+    "Dates, times and questions: " + formData.get("user message"),
+  ];
+  formData.set("user message", message.join("\r\n"));
+  for (const field of ["inquiry", "players", "ages", "adults", "nonplaying_children"])
+    formData.delete(field);
+});
 
 // Only registered labels leave the site. Keep raw URLs, click IDs and free text out
 // of Gift Up. One immutable label per creative, shared with the order workbook.
@@ -158,6 +179,9 @@ if (location.hostname === "billscrib.com" && trackingAllowed) {
   tag.async = true;
   tag.src = "https://www.googletagmanager.com/gtag/js?id=" + id;
   document.head.append(tag);
+  partyForm?.addEventListener("submit", () => {
+    gtag("event", "birthday_inquiry_submit", { source_page: location.pathname });
+  });
   document.addEventListener("click", (e) => {
     const link = e.target.closest('a[data-event],a[href^="https://customer.springboardvr.com/reserve/"]');
     if (!link) return;
