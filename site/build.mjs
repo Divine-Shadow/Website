@@ -7,6 +7,9 @@ const origin = "https://billscrib.com";
 const booking =
   "https://customer.springboardvr.com/reserve/9919c5a0-bb51-11eb-bd36-61e11d1a18cf?backToArcade=billscrib.com";
 const email = "info@billscrib.com";
+const contactForm = "https://getform.io/f/10d782bb-cbb8-40a4-9284-d7d493c05f28";
+const birthdayPath = "/birthday-parties";
+const party = { price: 175, deposit: 50, minutes: 90, players: 8, stations: 4 };
 const phone = '<a href="tel:+12162738000,5">216-273-8000 ext. 5</a>';
 const mail = `<a href="mailto:${email}">${email}</a>`;
 const maps =
@@ -45,6 +48,7 @@ if (active || checkout.company || checkout.two || checkout.four) {
   if (products.size !== 2) throw Error("Each package needs a distinct product");
 }
 const paths = {
+  cake: "M2 21h20M4 21V12a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v9M4 15q2 3 4 0t4 0t4 0t4 0M7 10V7m5 3V6m5 4V7M7 4v-.5M12 3V2m5 2v-.5",
   arrow: "M5 12h14m-6-6 6 6-6 6",
   out: "M5 19 19 5M6 5h13v13",
   left: "M19 12H5m6 6-6-6 6-6",
@@ -68,6 +72,7 @@ const gifts = `<a class="btn outline" data-event="view_vouchers" href="/gift-car
 const more = (url, label) => `<a class="more" href="${url}">${label} ${icon("arrow")}</a>`;
 const links = [
   ["/our-games", "Games"],
+  [birthdayPath, "Birthdays"],
   ["/gift-cards", "Gift Cards"],
   ["/about", "About"],
   ["/faq", "FAQ"],
@@ -75,12 +80,12 @@ const links = [
 ];
 const nav = (path) =>
   links
-    .map(([href, text]) => `<a href="${href}"${path === href ? ' aria-current="page"' : ""}>${text}</a>`)
+    .map(([href, text]) => `<a href="${href}"${href === birthdayPath ? ' data-event="view_birthdays"' : ""}${path === href ? ' aria-current="page"' : ""}>${text}</a>`)
     .join("\n");
 const label = (t) => `<p class="kicker">${t}</p>`;
 const footer = `<footer><div class="wrap"><div class="foot-main"><div>${logo}<p>Inside ${partner}<br>Ohio City, Cleveland</p></div><div><h2>Explore</h2>${nav(
   ""
-)}</div><div><h2>Contact</h2>${phone}${mail}<a href="${maps}">2515 Jay Avenue, #B3<br>Cleveland, OH 44113</a></div><div><h2>Book a session</h2><p>Saturdays, 1–9 PM<br>Ask us about other dates.</p>${book(
+)}</div><div><h2>Contact</h2>${phone}${mail}<a href="${maps}">2515 Jay Avenue, #B3<br>Cleveland, OH 44113</a></div><div><h2>Regular sessions</h2><p>Saturdays, 1–9 PM<br>Ask us about other dates.</p>${book(
   "See times"
 )}</div></div>
 <div class="copyright"><span>© Bill’s Crib VR Arcade</span><a href="#top">Back to top ↑</a></div></div></footer>`;
@@ -133,12 +138,25 @@ const giftSchema = {
     },
   })),
 };
+const partySchema = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  name: "Bill’s Crib VR Birthday Party",
+  url: origin + birthdayPath,
+  provider: { "@id": business["@id"], "@type": business["@type"], name: business.name, address: business.address },
+  description: `A ${party.minutes}-minute birthday party in Cleveland for up to ${party.players} players sharing ${party.stations} reserved VR stations. Tax included. Contact staff to confirm availability.`,
+  offers: { "@type": "Offer", priceCurrency: "USD", price: party.price, url: origin + birthdayPath + "#availability" },
+};
 const urls = [];
 function page(path, title, description, body) {
   urls.push(origin + path);
   const share = path === "/gift-cards" ? "/assets/vr-for-4.webp" : "/assets/bills-crib-cleveland.jpg";
-  const schema =
-    path === "/gift-cards" && active ? giftSchema : path === "/" || path === "/contact" ? business : null;
+  const schema = {
+    "/": business, "/contact": business, "/gift-cards": active && giftSchema, [birthdayPath]: partySchema,
+  }[path];
+  const headerAction = path === birthdayPath
+    ? '<a class="btn main" href="#availability" data-event="birthday_dates">Check dates</a>'
+    : book("Book now");
   const html = `<!doctype html>
 <html lang="en">
 <head>
@@ -166,9 +184,7 @@ ${schema ? `<script type="application/ld+json">${JSON.stringify(schema)}</script
 <a href="#main" class="skip">Skip to content</a>
 <header class="site-head"><div class="wrap head-in">${logo}
 <nav id="navigation" aria-label="Main">${nav(path)}</nav>
-<div class="head-actions">${book(
-    "Book now"
-  )}<button id="menu" type="button" aria-controls="navigation" aria-expanded="false" aria-label="Menu">${icon(
+<div class="head-actions">${headerAction}<button id="menu" type="button" aria-controls="navigation" aria-expanded="false" aria-label="Menu">${icon(
     "menu"
   )}</button></div>
 </div></header>
@@ -270,6 +286,11 @@ const facts = `<section aria-label="Session prices and availability" class="fact
   .join("")}</div></section>`;
 const giftArt = (n) =>
   `<img width="1060" height="707" src="/assets/vr-for-${n}.webp" alt="Bill’s Crib one-hour VR gift voucher for ${n} players" loading="lazy">`;
+const partyBand = `<section class="party-band"><div class="wrap">
+<div>${icon("cake")}<div><h2>VR birthday parties</h2>
+<p>$${party.price} total · ${party.minutes} minutes · Up to ${party.players} players</p></div></div>
+<a class="btn outline" href="${birthdayPath}" data-event="view_birthdays">Plan a birthday ${icon("arrow")}</a>
+</div></section>`;
 const featureGifts = `<section class="paper"><div class="wrap section split gift-band"><div>${label(
   "Cleveland experience gifts"
 )}<h2>Give them an<br>hour in VR.</h2><p>Two players for <b>$60</b> or four for <b>$100</b>, tax included. Give a date night, a birthday surprise or a family afternoon in Ohio City.</p>
@@ -287,9 +308,10 @@ const visit = `<section class="visit"><div class="wrap split section">${photo("e
 page(
   "/",
   "Cleveland VR Arcade in Ohio City | Bill’s Crib",
-  "Play virtual reality games with friends at Bill’s Crib inside Perplexity Games in Cleveland. Four stations, 30 or 60 minutes of play, and VR gifts for two or four.",
+  "Play virtual reality games at Bill’s Crib in Ohio City, Cleveland. Book a session, plan a 90-minute VR birthday party or give a VR gift card for two or four.",
   hero +
     facts +
+    partyBand +
     `<section class="section wrap"><div class="heading-row"><div>${label(
       "Multiplayer picks"
     )}<h2>Pick your game.</h2></div>${more("/our-games", "Explore games")}</div>${gameCards(
@@ -306,7 +328,7 @@ const reserve = `Call ${phone} or email ${mail} with your code and a few dates. 
 const answers = [
   [
     "How much does it cost to play?",
-    `Each player gets their own station. It’s $20 for 30 minutes or $35 for 60 minutes, plus tax. You’ll see the total before you pay. ${more(
+    `For regular sessions each player gets their own station. It’s $20 for 30 minutes or $35 for 60 minutes, plus tax. You’ll see the total before you pay. ${more(
       booking,
       "Check available times"
     )}`,
@@ -319,8 +341,12 @@ const answers = [
     )}.`,
   ],
   [
+    "Do you host birthday parties?",
+    `Yes. Your group gets all four stations for ${party.minutes} minutes for $${party.price} including tax. Up to ${party.players} players take turns, four at a time. We recommend six players, ages 8 and up. A supervising adult must stay. We don’t have a separate party room. ${more(birthdayPath, "See birthday details and request a date")}`,
+  ],
+  [
     "Do I need to book in advance?",
-    `Online reservations are available Saturdays from 1 to 9 PM, subject to availability. For other dates, parties or a same-day visit, call ${phone} before you come in.`,
+    `Regular online reservations are available Saturdays from 1 to 9 PM, subject to availability. For birthdays, <a href="${birthdayPath}#availability">request a date with our staff</a>. For other dates or a same-day visit, call ${phone} before you come in.`,
   ],
   [
     "Can I use a VR gift voucher to book?",
@@ -342,7 +368,7 @@ const answers = [
   ],
   [
     "What if I need to cancel?",
-    `For a regular paid reservation, cancel at least 24 hours in advance for a full refund to the original card. For a voucher reservation, give us at least 24 hours’ notice to keep the voucher for another day. Contact us directly for help with late changes.`,
+    `For a regular paid reservation, cancel at least 24 hours in advance for a full refund to the original card. For a voucher reservation, give us at least 24 hours’ notice to keep the voucher for another day. For a <a href="${birthdayPath}#terms">birthday party</a>, cancel at least 48 hours ahead for a deposit refund or reschedule once for free with at least 24 hours’ notice. Contact us directly for help with late changes.`,
   ],
   [
     "Is this the same as booking an escape room?",
@@ -351,6 +377,57 @@ const answers = [
 ];
 const details = (items) =>
   items.map(([q, a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join("\n");
+page(
+  birthdayPath,
+  "VR Birthday Parties in Cleveland, OH | Bill’s Crib",
+  `Plan a kids’ VR birthday party in Ohio City, Cleveland. All four stations for ${party.minutes} minutes, up to ${party.players} players, $${party.price} total including tax. Request a date with our team.`,
+  `<section class="wrap section split party-hero"><div>
+  ${label("Ohio City • Cleveland, OH")}
+  <h1>VR birthday<br><em>parties.</em></h1>
+  <p class="party-price"><strong>$${party.price}</strong> for the group, tax included</p>
+  <p>All four VR stations are yours for <b>${party.minutes} minutes</b>. Bring up to <b>${party.players} players</b> and take turns, four at a time. The birthday kid picks the first game and the grand finale.</p>
+  <div class="actions"><a class="btn main" href="#availability" data-event="birthday_dates">Check birthday availability ${icon("arrow")}</a></div>
+  </div><div class="party-photo">
+    ${photo("room", true)}
+    <div class="party-ticket">${icon("cake")}<span>Recommended<strong>Ages 8+</strong></span></div>
+  </div></section>
+  <section class="paper"><div class="wrap section">${label("Your 90 minutes")}<h2>Play, cheer, swap.</h2>
+  <div class="steps">
+    <div><b>01</b><h3>Get in the game</h3><p>We’ll fit headsets, show everyone the controls and help pick <a href="/our-games">multiplayer games</a>. We recommend ages 8 and up. Headset fit and game ratings vary.</p></div>
+    <div><b>02</b><h3>Follow the action</h3><p>See what your friends see on our TVs and projectors. Cheer them on, catch your breath and swap in between rounds. We’ll help everyone who wants to play get a turn.</p></div>
+    <div><b>03</b><h3>Go for a rematch</h3><p>Save a favorite for the last round. Six players is our sweet spot for repeat turns. Your group shares the full ${party.minutes} minutes, including setup and swaps. Headset time varies by player.</p></div>
+  </div></div></section>
+  <section class="wrap section split party-plan">
+    <div>${label("After the last round")}<h2>Pizza &amp;<br><em>ice cream.</em></h2>
+    <p>Walk over to <a href="https://pizzawhirltogo.com/">Pizza Whirl</a> for a pie or <a href="https://www.mitchellshomemade.com/ohio-city">Mitchell’s Homemade Ice Cream</a> for a birthday scoop. Both are nearby on West 25th.</p>
+    <p>We don’t have a party room. Food is separate. Please arrange seating and any cake plans directly with the restaurant.</p></div>
+    <div class="party-terms" id="terms">${label("Before you book")}
+    <h3>Who can come?</h3><p>The ${party.players}-player limit includes the birthday child. At least one supervising adult must stay throughout. We’ll check space for everyone, including spectators.</p>
+    <h3>What if plans change?</h3><p>Cancel at least 48 hours before the party for a deposit refund. You can move your party once for free with at least 24 hours’ notice. Late arrivals keep the original end time.</p>
+    <h3>Celebrating with four?</h3><p>For a shorter outing, our <a href="/gift-cards#vr-4" data-event="view_vouchers">$${offers[1].price} VR for Four voucher</a> covers a separate one-hour visit. Reserve that session with staff using your code.</p>
+    </div></section>
+  <section class="paper" id="availability" tabindex="-1"><div class="wrap section split party-request">
+    <div>${label("Plan your visit")}<h2>Check birthday<br>availability.</h2>
+    <p>Send a couple of dates and times that work for you. We host parties on Saturdays and other days by arrangement.</p>
+    <p>We’ll check the schedule and group size before sending a Square invoice. A <b>$${party.deposit} deposit</b> goes toward the $${party.price} total. We’ll confirm your reservation after you pay the deposit. The remaining <b>$${party.price - party.deposit} is due on arrival</b>.</p>
+    <p>Prefer to call or email? <br>${phone}<br><a data-event="birthday_email" href="mailto:${email}?subject=VR%20birthday%20party">${email}</a></p>
+    <p><a href="${maps}">${address}</a><br>Check in under the blue awning at ${partner}.</p></div>
+    <form id="party-inquiry" method="post" action="${contactForm}">
+      <input type="hidden" name="inquiry" value="VR birthday party">
+      <label>Adult’s name<input name="name" autocomplete="name" required maxlength="100"></label>
+      <label>Email address<input type="email" name="email" autocomplete="email" required maxlength="254"></label>
+      <div class="party-fields">
+        <label>Players (1–${party.players})<input type="number" inputmode="numeric" name="players" min="1" max="${party.players}" required></label>
+        <label>Player age range<input name="ages" placeholder="e.g. 9–11" maxlength="60" required></label>
+        <label>Adults attending<input type="number" inputmode="numeric" name="adults" min="1" required></label>
+        <label>Kids watching only<input type="number" inputmode="numeric" name="nonplaying_children" min="0" value="0" required></label>
+      </div>
+      <label>Preferred dates, times and questions<textarea name="user message" rows="3" placeholder="Which days and times work for your group?" required maxlength="1500"></textarea></label>
+      <p>Sending a request doesn’t reserve a time. Please leave out children’s names and payment details.</p>
+      <button class="btn dark" type="submit">Send birthday inquiry ${icon("arrow")}</button>
+    </form>
+  </div></section>`
+);
 const bands = `<section class="cta"><div class="wrap"><h2>Ready to play?</h2><div class="actions">${book()}${gifts}</div></div></section>`;
 function card(o) {
   const url = active
@@ -393,6 +470,10 @@ page(
   </div></div></section>
   <section class="wrap section answers">${label("Before you buy")}<h2>Gift card questions</h2>
   ${details([
+    [
+      "Can I use a voucher for a birthday?",
+      `Celebrate with a one-hour voucher for two or four by reserving with us directly. Our <a href="${birthdayPath}">90-minute birthday party</a> is a separate package. Gift vouchers can’t be applied to its deposit or balance.`,
+    ],
     [
       "When can we play?",
       "Reservations are subject to availability. Saturdays are our regular booking day, from 1 to 9 PM. Ask us about other dates. Buying the voucher doesn’t reserve a time.",
@@ -446,7 +527,7 @@ page(
   ${more("/contact", "Plan your visit")}</div>${photo("room")}</section>
   <section class="paper"><div class="wrap split section">${photo("player")}<div>${label(
     "Your first session"
-  )}<h2>Everyone gets<br>a headset.</h2>
+  )}<h2>Four stations.<br>One team.</h2>
   <p>Try a few games over half an hour or spend a full hour playing together. You can ask for a tutorial, swap games or take a break as you go.</p>
   <p>We recommend ages 8 and up. Ask us about a game that fits the youngest player in your group.</p>${more(
     "/our-games",
@@ -476,6 +557,7 @@ page(
   )}<h1>Visit <em>Bill’s Crib.</em></h1>
   <p>${address}<br>Use the blue awning entrance at ${partner}.</p>
   <p>Online sessions run Saturdays, 1–9 PM. Call for other times, group visits or voucher reservations.</p>
+  <p>Planning a birthday? <a href="${birthdayPath}" data-event="view_birthdays">See the party package and request a date.</a></p>
   <p>${phone}<br>${mail}</p>
   <div class="actions"><a href="${maps}" class="btn main">${icon("pin")} Get directions</a>${more(
     "#cForm",
@@ -486,7 +568,7 @@ page(
   )}<h2>Get in touch.</h2>
   <p>Tell us how many people are coming and when you’d like to play. A message is an inquiry. Wait for a confirmation before you visit.</p>
   <p>For voucher bookings, call or email us directly. Keep voucher codes and payment details out of this form.</p></div>
-  <form method="post" action="https://getform.io/f/10d782bb-cbb8-40a4-9284-d7d493c05f28">
+  <form method="post" action="${contactForm}">
   <label>Your name<input name="name" autocomplete="name" required maxlength="100"></label>
   <label>Email address<input type="email" name="email" autocomplete="email" required maxlength="254"></label>
   <label>Message<textarea rows="4" name="user message" required maxlength="2000"></textarea></label>

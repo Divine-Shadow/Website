@@ -165,7 +165,7 @@ p a {
 }
 .head-in nav {
   display: flex;
-  gap: clamp(24px, 3vw, 56px);
+  gap: clamp(18px, 2.25vw, 44px);
   font-size: 16px;
   font-weight: 600;
 }
@@ -462,6 +462,110 @@ footer h2 {
 }
 .fact small {
   font-size: 15px;
+}
+.party-band {
+  background: linear-gradient(105deg, #311d64, #211940 65%, #24194a);
+}
+.party-band .wrap,
+.party-band .wrap > div,
+.party-ticket,
+.party-hero .party-price {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+.party-band .wrap {
+  padding-block: 28px;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.party-band h2 {
+  font-size: clamp(30px, 2.6vw, 42px);
+}
+.party-band p {
+  color: #e4dcff;
+  margin-top: 5px;
+}
+.party-band .wrap > div > svg,
+.party-ticket svg {
+  width: 48px;
+  height: 48px;
+  stroke-width: 1.6;
+}
+.party-band .wrap > div > svg {
+  color: var(--lime);
+}
+.party-hero h1 {
+  font-size: clamp(57px, 7vw, 105px);
+}
+.party-hero .party-price {
+  gap: 14px;
+  color: var(--white);
+}
+.party-hero .party-price strong {
+  font: 400 44px/1.1 var(--display);
+  color: var(--violet);
+}
+.party-hero p b {
+  color: white;
+  white-space: nowrap;
+}
+.party-photo {
+  position: relative;
+}
+.party-photo img {
+  border-radius: 16px;
+  width: 100%;
+  object-fit: cover;
+  object-position: 29% 30%;
+  aspect-ratio: 1.12;
+}
+.party-ticket {
+  position: absolute;
+  bottom: 8%;
+  right: -2%;
+  transform: rotate(-6deg);
+  background: var(--lime);
+  color: var(--ink);
+  padding: 15px 22px;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  gap: 14px;
+  border-radius: 8px;
+}
+.party-ticket strong {
+  display: block;
+  font: 400 37px/1.15 var(--display);
+}
+.party-terms h3:not(:first-of-type) {
+  margin-top: 27px;
+}
+.party-plan .party-terms p:not(.kicker) {
+  font-size: 17px;
+  margin-top: 8px;
+}
+#terms {
+  scroll-margin-top: 30px;
+}
+.party-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+.party-fields label {
+  grid-template-rows: 1fr auto;
+}
+.party-request form p:not(.kicker) {
+  font-size: 15px;
+  margin: 0;
+}
+.party-request form {
+  min-width: 0;
+}
+#availability:focus {
+  outline-offset: -4px;
 }
 .section {
   padding-block: clamp(68px, 7vw, 118px);
@@ -832,7 +936,7 @@ footer a:not(.btn):hover {
     gap: 21px;
   }
 }
-@media (max-width: 900px) {
+@media (max-width: 960px) {
   .has-menu #menu {
     display: flex;
   }
@@ -1099,6 +1203,40 @@ footer a:not(.btn):hover {
   }
   .section {
     padding-block: 54px;
+  }
+  .party-band .wrap {
+    justify-content: center;
+    text-align: center;
+  }
+  .party-band .wrap > div > svg {
+    display: none;
+  }
+  .party-band p {
+    font-size: clamp(14px, 3.7vw, 17px);
+  }
+  .party-hero h1 {
+    font-size: clamp(46px, 12.4vw, 80px);
+  }
+  .party-photo img {
+    aspect-ratio: 1.5;
+  }
+  .party-ticket {
+    padding: 10px 14px;
+    gap: 9px;
+    font-size: 9px;
+  }
+  .party-ticket strong {
+    font-size: 28px;
+  }
+  .party-ticket svg {
+    width: 34px;
+    height: 34px;
+  }
+  .party-fields {
+    gap: 15px 12px;
+  }
+  .party-request label {
+    font-size: 16px;
   }
   .split,
   .game-grid,
